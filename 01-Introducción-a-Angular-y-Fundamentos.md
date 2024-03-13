@@ -84,4 +84,43 @@ export class AppComponent {
 Esta es la sintaxis previa que es importante entender, pero ahora se está usando una nueva sintaxis, que revisaremos también.
 
 # Implementando estilos
+1. Para crear paginas en Angular podemos usar el comando:
+```npm
+ng g component pages/home
+```
+> El ultimo campo es la ruta, en este caso es una pagina y se llama home.
+
+2. Ahora vamos a crear otra para probar cosas de Angular:
+```npm
+ng g component pages/labs
+```
+
+3. Vamos a mover el `HTML` y nuestras variables creadas previamente para el componente de labs.
+
+4. Ahora vamos a hacer un `routing` basico para mantener la logica separada:
+
+- En nuestro archivo `app.routes.ts` vamos a importar los componentes y agregar las rutas:
+```ts
+import { Routes } from '@angular/router';
+
+import { HomeComponent } from './pages/home/home.component';
+import { LabsComponent } from './pages/labs/labs.component';
+
+export const routes: Routes = [
+    {
+        path: 'home',
+        component: HomeComponent
+    },
+    {
+        path: 'labs',
+        component: LabsComponent
+    }
+];
+```
+
+- En nuestro `app.component.html` vamos a agregar lo siguiente:
+```hmtl
+<router-outlet></router-outlet>
+```
+> Con esto ya tenemos las rutas basicas configuradas.
 
