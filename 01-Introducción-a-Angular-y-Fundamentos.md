@@ -84,7 +84,7 @@ export class AppComponent {
 Esta es la sintaxis previa que es importante entender, pero ahora se está usando una nueva sintaxis, que revisaremos también.
 
 # Implementando estilos
-1. Para crear paginas en Angular podemos usar el comando:
+1. Para crear páginas en Angular podemos usar el comando:
 ```npm
 ng g component pages/home
 ```
@@ -95,9 +95,9 @@ ng g component pages/home
 ng g component pages/labs
 ```
 
-3. Vamos a mover el `HTML` y nuestras variables creadas previamente para el componente de labs.
+3. Vamos a mover el `HTML` y nuestras variables generadas previamente para el componente de labs.
 
-4. Ahora vamos a hacer un `routing` basico para mantener la logica separada:
+4. Ahora vamos a hacer un `routing` básico para mantener la lógica separada:
 
 - En nuestro archivo `app.routes.ts` vamos a importar los componentes y agregar las rutas:
 ```ts
@@ -123,4 +123,112 @@ export const routes: Routes = [
 <router-outlet></router-outlet>
 ```
 > Con esto ya tenemos las rutas basicas configuradas.
+
+5. Ahora vamos a cambiar los estilos generales, para esto vamos a reemplazar el contenido de `styles.css` que está en la raíz del proyecto con esto [styles.css](https://gist.github.com/nicobytes/ba2252b0b5ac2cbdafc40c0accd24862)
+
+6. Hacemos lo mismo para la página del `home` tanto el `.html` como el `.css`, recursos disponibles [aquí](https://gist.github.com/nicobytes/ba2252b0b5ac2cbdafc40c0accd24862)
+
+# Mostrando elementos (String Interpolation)
+Angular transmite datos desde la lógica hasta el template con (String Interpolation), `{{}}` que nos permite no solo acceder a la lógica del `.ts` del componente, sino que también podemos hacer funciones nativas de JS como definir variables o llamar funciones.
+
+- Ejemplo:
+```html
+<h1>Hola Este es mi primer proyecto</h1>
+<h2>{{ welcome }}</h2>
+<ul>
+    <li *ngFor="let task of tasks">
+        {{ task }}
+    </li>
+</ul>
+<hr />
+<h2>{{ 'Hola '.repeat(4) }}</h2>
+<p>La suma de 3 + 3 es: {{3 + 3}}</p>
+```
+
+> Por defecto las variables en el alcace global de cada componenete son publicas lo que nos permite acceder a ellas desde el `.html`, sin embargo para protegerlas podemos agregar `private`, ejemplo:
+
+```ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-labs',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './labs.component.html',
+  styleUrl: './labs.component.css'
+})
+export class LabsComponent {
+  welcome = 'Hola!';
+  tasks = [
+    'Instalar el Angular CLI',
+    'Crear proyecto',
+    'Crear componentes'
+  ];
+  name = 'Daniel';
+  age = 21;
+  private ocaupasion = 'Developer';
+}
+```
+
+## ¿Qué más puedes hacer con String Interpolation?
+- Puedes tener condiciones, como `{{ isDisabled ? 'Verdadero' : 'Falso' }}`
+- Ejecutar funciones, como `{{ saludar() }}`
+- Acceder a propiedades de objetos `{{ person.name }}`
+
+# Property Binding en Angular
+Es la manera que dispone Angular para controlar y modificar las propiedades de los distintos elementos de HTML. Para esto, simplemente utiliza los corchetes [] para poder modificar dinámicamente ese atributo desde el controlador.
+
+## Utilidades
+- El atributo **src** de la etiqueta <img> para modificar dinámicamente una imagen.
+- El atributo **href** de un <a> para modificar un enlace.
+- El atributo **value** de un <input> para autocompletar un valor de un formulario.
+- El atributo **disable** de un <input> para habilitar/deshabilitar un campo de un formulario.
+
+1. Ejemplo de `.html`:
+```html
+<h2>Property Binding en Angular</h2>
+<img [src]="img" alt="">
+<input type="text" placeholder="Your last name" [value]="lastname">
+<button [disabled]="disabled" >Click me</button>
+<hr>
+<p>Person Name: {{ person.name }}</p>
+<p>Person Age: {{ person.age }}</p>
+<img [src]="person.avatar" alt="">
+```
+2. Su `.ts` asociado:
+```ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-labs',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './labs.component.html',
+  styleUrl: './labs.component.css'
+})
+export class LabsComponent {
+  welcome = 'Hola!';
+  tasks = [
+    'Instalar el Angular CLI',
+    'Crear proyecto',
+    'Crear componentes'
+  ];
+  name = 'Daniel';
+  lastname = 'Cespedes';
+  age = 21;
+  disabled = false;
+  img = 'https://w3schools.com/howto/img_avatar.png';
+  private ocaupasion = 'Developer';
+
+  person = {
+    name: 'Nicolas',
+    age: 18,
+    avatar: this.img,
+  }
+}
+```
+
+
 
