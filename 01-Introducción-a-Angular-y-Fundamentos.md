@@ -230,5 +230,97 @@ export class LabsComponent {
 }
 ```
 
+# Event Binding: click y doble click
+
+1. Para capturar los eventos en el `.html` podemos hacerlo con `(event)`, por ejemplo:
+```html
+<h2>Event Binding: click y doble click</h2>
+<button (click)="clickHandler()">Click Me</button>
+<button (dblclick)="clickHandler()">Double Me</button>
+<hr>
+<p>{{ inputTxt }}</p>
+<input type="number" (change)="changeHandler($event)">
+```
+> Tenemos el de click, el de doble click y el de cambio en el input.
+
+2. De lado del `.ts` tenemos que crear las funciones asociadas a estos eventos:
+```ts
+clickHandler() {
+  alert('Hola');
+}
+
+inputTxt= '';
+changeHandler(event: Event) {
+  const elementInput = event.target as HTMLInputElement;
+  this.inputTxt = elementInput.value;
+}
+```
+
+# Event binding: keydown y keyup
+
+El evento keydown se lanza cuando se pierde el foco sobre una tecla, por ejemplo si teclas a y luego b, se lanza hasta que se presione b:
+
+1. Para nuestro `.html`:
+```html
+<h2>Event binding: keydown</h2>
+<p>{{ inputTwo }}</p>
+<input type="number" (keydown)="keydownHandler($event)">
+```
+> No es neseario pasar el evento a la función pero es más util
+
+2. Para el `.ts`:
+```ts
+inputTwo= '';
+keydownHandler(event: KeyboardEvent) {
+  const elementInput = event.target as HTMLInputElement;
+  this.inputTwo = elementInput.value;
+}
+```
+
+## Aclaraciones
+- El evento **keyup** si se activa al soltar la tecla que acabas de presionar.
+- Tanto en **keyup** como **keydown** podemos limitar el lanzamiento del evento según la tecla que se presione o la combinación de estas:
+
+1. En nuestro `.html`
+```html
+<input type="text" (keydown.shift.t)="shiftTHandlre()" placeholder="NO hagas shift + t">
+```
+
+2. En nuestro `.ts`
+```ts
+shiftTHandlre() {
+  alert('😱');
+}
+```
+
+# Modelo de reactividad con Signals
+Angular Signals es un sistema que rastrea de forma granular cómo y dónde se usa su estado en una aplicación, lo que permite que el marco optimice las actualizaciones de renderizado.
+
+## ¿Qué son las signals? 
+Una signal es un envoltorio alrededor de un valor que notifica a los consumidores interesados ​​cuando ese valor cambia. Las signals pueden contener cualquier valor, desde primitivas simples hasta estructuras de datos complejas.
+
+El valor de una signal se lee llamando a su función getter, que permite a Angular rastrear dónde se utiliza la signal.
+
+Las signals pueden ser de escritura o de solo lectura.
+
+# Creando un Signal en Angular
+
+Los signals nacen como una respuesta a un problema de optimización, donde para que Angular pudiera hacer cambios sobre el DOM escuchar cambios en este, cada vez que había un evento él tenía que recorrer todo el DOM para saber en donde estaba la diferencia, ahora los eventos son directos a través de esto, mejorando la optimización.
+
+1. En nuestro `.ts` creamos el signal y una función para modificar su valor:
+```ts
+dream=signal('Carol');
+setDream(event: KeyboardEvent) {
+  const elementInput = event.target as HTMLInputElement;
+  this.dream.set(elementInput.value);
+}
+```
+2. Ahora en nuestro `.html` llamos al **signal** y agregamos un input para cambiar su valor:
+```html
+<h2>Creando un Signal en Angular</h2>
+<p>Donde estas {{ dream() }} ?</p>
+<input type="text" (keyup)="setDream($event)" placeholder="El nombre de tu amad@">
+```
+> La diferencía a nivel de sintaxis es que como ya no es un valor primitivo, lo llamamos a través del get `dream()` y lo modificamos a través del `.set()`.
 
 
